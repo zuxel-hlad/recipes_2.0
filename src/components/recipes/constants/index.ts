@@ -11,7 +11,7 @@ export const RECIPES_SEARCH_DEBOUNCE_MS = 400;
 export const RECIPES_SEARCH_MIN_LENGTH = 3;
 
 export const DIFFICULTY_COLORS: Record<Difficulty, string> = {
-  [Difficulty.Easy]: "text-green-700",
-  [Difficulty.Medium]: "text-orange-700",
-  [Difficulty.Hard]: "text-red-700",
+  [Difficulty.Easy]: "text-green-700 dark:text-green-400",
+  [Difficulty.Medium]: "text-orange-700 dark:text-orange-400",
+  [Difficulty.Hard]: "text-red-700 dark:text-red-400",
 };

@@ -9,6 +9,21 @@ export default {
   },
   header: {
     logo: "Корисні рецепти",
+    language: "Мова",
+    languages: {
+      "uk-UA": "Українська",
+      "en-US": "English",
+    },
+    languageCodes: {
+      "uk-UA": "UA",
+      "en-US": "EN",
+    },
+    theme: "Тема",
+    themes: {
+      light: "Світла",
+      dark: "Темна",
+      system: "Як на пристрої",
+    },
   },
   footer: {
     developedBy: "Розробка та дизайн — Станіслав.",
