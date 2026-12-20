@@ -11,5 +11,5 @@ export const messages = {
   "en-US": {
     ...sharedEN,
     ...RecipesEN,
-  },
+  } satisfies typeof sharedUA & typeof RecipesUA,
 };
