@@ -19,5 +19,6 @@ export default {
     prev: "Назад",
     search: "Пошук",
     clear: "Очистити",
+    all: "Усі",
   },
 };

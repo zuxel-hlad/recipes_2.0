@@ -22,6 +22,7 @@ export interface Recipe {
 export interface RecipesRequest {
   page: number;
   q?: string;
+  tag?: string;
 }
 
 export interface RecipesResponse {

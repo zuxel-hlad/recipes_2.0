@@ -19,5 +19,6 @@ export default {
     prev: "Prev",
     search: "Search",
     clear: "Clear",
+    all: "All",
   },
 };
