@@ -1,9 +1,7 @@
 import type { NextConfig } from "next";
+import createNextIntlPlugin from "next-intl/plugin";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
   reactCompiler: true,
   turbopack: {
     rules: {
@@ -13,6 +11,10 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  images: {
+    remotePatterns: [new URL("https://cdn.dummyjson.com/**")],
+  },
 };
+const withNextIntl = createNextIntlPlugin("./src/shared/i18n/request.ts");
 
-export default nextConfig;
+export default withNextIntl(nextConfig);

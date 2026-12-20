@@ -1,0 +1,28 @@
+export default {
+  recipes: {
+    difficulty: "Складність",
+    notFound: "Рецептів поки не знайдено",
+    mostPopular: "Найпопулярніший",
+    cuisine: "Кухня",
+    viewRecipe: "Дивитись рецепт",
+    recipeNotFound: "Рецепт не знайдено",
+    loadError: "Не вдалося завантажити рецепт",
+    backToList: "До рецептів",
+    ingredients: "Інгредієнти",
+    instructions: "Приготування",
+    prepTime: "Підготовка",
+    cookTime: "Готування",
+    totalTime: "Усього",
+    servings: "Порції",
+    caloriesPerServing: "Калорії на порцію",
+    minutes: "{count} хв",
+    calories: "{count} ккал",
+    rating: "Рейтинг {rating} з 5",
+    reviews: "{count, plural, one {# відгук} few {# відгуки} many {# відгуків} other {# відгуку}}",
+    difficultyLevel: {
+      Hard: "Важко",
+      Easy: "Легко",
+      Medium: "Середньо",
+    },
+  },
+};

@@ -1,0 +1,28 @@
+export default {
+  recipes: {
+    difficulty: "Difficulty",
+    notFound: "No recipes found",
+    mostPopular: "Most Popular",
+    cuisine: "Cuisine",
+    viewRecipe: "View Recipe",
+    recipeNotFound: "Recipe not found",
+    loadError: "Could not load the recipe",
+    backToList: "Back to recipes",
+    ingredients: "Ingredients",
+    instructions: "Instructions",
+    prepTime: "Prep time",
+    cookTime: "Cook time",
+    totalTime: "Total time",
+    servings: "Servings",
+    caloriesPerServing: "Calories per serving",
+    minutes: "{count} min",
+    calories: "{count} kcal",
+    rating: "Rated {rating} out of 5",
+    reviews: "{count, plural, one {# review} other {# reviews}}",
+    difficultyLevel: {
+      Hard: "Hard",
+      Easy: "Easy",
+      Medium: "Medium",
+    },
+  },
+};
