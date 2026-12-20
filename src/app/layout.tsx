@@ -31,7 +31,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang={locale}
       data-theme={theme}
-      className={`${robotoFont.variable} h-full antialiased`}
+      className={`${robotoFont.variable} h-full scroll-pt-20 antialiased`}
     >
       <body className="flex min-h-dvh flex-col">
         <Suspense>

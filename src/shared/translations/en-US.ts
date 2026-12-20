@@ -3,7 +3,7 @@ export default {
     more: "More",
   },
   home: {
-    title: "Recipes worth cooking twice",
+    title: "Recipes worth cooking <accent>twice</accent>",
     description:
       "A hand-picked collection of everyday meals and weekend projects — clear steps, real ingredients, no guesswork.",
   },
