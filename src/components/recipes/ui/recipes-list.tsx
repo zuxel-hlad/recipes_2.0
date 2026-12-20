@@ -5,6 +5,7 @@ import { RecipeCard } from "@/components/recipes/ui/recipe-card";
 import { useTranslations } from "next-intl";
 import { BasePagination } from "@/shared/ui/base-pagination";
 import { BaseSearch } from "@/shared/ui/base-search";
+import { withRecipesSearchParams } from "@/components/recipes/utils";
 import { cn } from "@/shared/lib/utils";
 import { RecipesListSkeleton } from "@/components/recipes/ui/recipes-list-skeleton";
 import { useRecipesTags } from "@/components/recipes/hooks/use-recipes-tags";
@@ -57,6 +58,7 @@ export default function RecipesList({ className, ...props }: RecipesListProps): 
               <RecipeCard
                 onTagClick={setTag}
                 recipe={recipe}
+                href={withRecipesSearchParams(`/recipes/${recipe.id}`, { page, q: searchQuery, tag })}
                 key={recipe.id}
               />
             ))

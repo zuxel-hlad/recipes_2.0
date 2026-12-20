@@ -1,4 +1,4 @@
-import { createParser, parseAsString } from "nuqs/server";
+import { createParser, createSerializer, parseAsString } from "nuqs/server";
 import { RECIPES_PER_PAGE_LIMIT, RECIPES_SEARCH_MIN_LENGTH } from "@/components/recipes/constants";
 import { RecipesRequest } from "@/components/recipes/types";
 
@@ -15,6 +15,8 @@ export const recipesSearchParams = {
   q: parseAsString.withDefault(""),
   tag: parseAsString.withDefault(""),
 };
+
+export const withRecipesSearchParams = createSerializer(recipesSearchParams);
 
 export const getSearchTerm = (query?: string): string => {
   const term = query?.trim() ?? "";
