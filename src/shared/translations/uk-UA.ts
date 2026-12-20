@@ -20,5 +20,6 @@ export default {
     search: "Пошук",
     clear: "Очистити",
     all: "Усі",
+    retry: "Спробувати ще раз",
   },
 };

@@ -1,8 +1,9 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight, LoaderIcon } from "lucide-react";
 import { cn } from "@/shared/lib/utils";
 import { Badge } from "@/shared/ui/shadcn/badge";
-import { Button } from "@/shared/ui/shadcn/button";
+import { buttonVariants } from "@/shared/ui/shadcn/button";
 import { Card, CardAction, CardDescription, CardHeader, CardTitle } from "@/shared/ui/shadcn/card";
 import { DIFFICULTY_COLORS, MAX_VISIBLE_TAGS, POPULAR_REVIEW_THRESHOLD } from "@/components/recipes/constants";
 import type { Recipe } from "@/components/recipes/types";
@@ -11,10 +12,11 @@ import { useState } from "react";
 
 export type RecipeCardProps = Omit<React.ComponentProps<typeof Card>, "title"> & {
   recipe: Recipe;
+  href: string;
   onTagClick: (tag: string) => void;
 };
 
-export function RecipeCard({ onTagClick, recipe, className, ...props }: RecipeCardProps) {
+export function RecipeCard({ onTagClick, recipe, href, className, ...props }: RecipeCardProps) {
   const [isImageReady, setImageReady] = useState<boolean>(false);
   const t = useTranslations();
 
@@ -89,13 +91,13 @@ export function RecipeCard({ onTagClick, recipe, className, ...props }: RecipeCa
         </CardDescription>
       </CardHeader>
 
-      <Button
-        variant="outline"
-        className="mx-4 flex cursor-pointer gap-2"
+      <Link
+        href={href}
+        className={cn(buttonVariants({ variant: "outline" }), "mx-4 flex gap-2")}
       >
         <span className="grow">{t("recipes.viewRecipe")}</span>
         <ArrowRight aria-hidden />
-      </Button>
+      </Link>
     </Card>
   );
 }
