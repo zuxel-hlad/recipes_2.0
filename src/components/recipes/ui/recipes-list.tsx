@@ -7,17 +7,36 @@ import { BasePagination } from "@/shared/ui/base-pagination";
 import { BaseSearch } from "@/shared/ui/base-search";
 import { cn } from "@/shared/lib/utils";
 import { RecipesListSkeleton } from "@/components/recipes/ui/recipes-list-skeleton";
+import { useRecipesTags } from "@/components/recipes/hooks/use-recipes-tags";
+import { TagsCarousel } from "@/components/recipes/ui/tags-carousel";
 
 type RecipesListProps = React.ComponentProps<"div">;
 
 export default function RecipesList({ className, ...props }: RecipesListProps): React.ReactNode {
   const t = useTranslations();
-
-  const { recipes, totalPages, setPage, page, isRecipesLoading, searchQuery, setSearchQuery, isSearching } =
-    useRecipes();
+  const { tags } = useRecipesTags();
+  const {
+    tag,
+    page,
+    recipes,
+    totalPages,
+    searchQuery,
+    isSearching,
+    isRecipesLoading,
+    setTag,
+    setPage,
+    setSearchQuery,
+  } = useRecipes();
 
   return (
     <>
+      {tags.length > 0 && (
+        <TagsCarousel
+          tags={tags}
+          selectedTag={isSearching ? "" : tag}
+          setSelectedTag={setTag}
+        />
+      )}
       <BaseSearch
         className="mb-4"
         label={t("actions.search")}
@@ -36,6 +55,7 @@ export default function RecipesList({ className, ...props }: RecipesListProps): 
           {recipes.length > 0 ? (
             recipes.map((recipe) => (
               <RecipeCard
+                onTagClick={setTag}
                 recipe={recipe}
                 key={recipe.id}
               />

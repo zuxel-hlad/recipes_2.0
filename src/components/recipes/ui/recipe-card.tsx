@@ -11,9 +11,10 @@ import { useState } from "react";
 
 export type RecipeCardProps = Omit<React.ComponentProps<typeof Card>, "title"> & {
   recipe: Recipe;
+  onTagClick: (tag: string) => void;
 };
 
-export function RecipeCard({ recipe, className, ...props }: RecipeCardProps) {
+export function RecipeCard({ onTagClick, recipe, className, ...props }: RecipeCardProps) {
   const [isImageReady, setImageReady] = useState<boolean>(false);
   const t = useTranslations();
 
@@ -55,7 +56,14 @@ export function RecipeCard({ recipe, className, ...props }: RecipeCardProps) {
       <CardHeader className="flex grow flex-col gap-2">
         <CardAction className="flex flex-wrap gap-1">
           {visibleTags.map((tag, idx) => (
-            <Badge key={idx}>{tag}</Badge>
+            <Badge
+              key={idx}
+              className="cursor-pointer"
+              render={<button type="button" />}
+              onClick={() => onTagClick(tag)}
+            >
+              {tag}
+            </Badge>
           ))}
           {hiddenTagsCount > 0 && (
             <Badge>
