@@ -86,7 +86,7 @@ export function RecipeCard({ onTagClick, recipe, href, className, ...props }: Re
             </strong>
           </p>
           <p>
-            {t("recipes.cuisine")}:&nbsp;<span className="text-slate-700">{recipe.cuisine}</span>
+            {t("recipes.cuisine")}:&nbsp;<span className="text-foreground">{recipe.cuisine}</span>
           </p>
         </CardDescription>
       </CardHeader>

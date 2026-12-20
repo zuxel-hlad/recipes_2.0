@@ -63,7 +63,9 @@ export default function RecipesList({ className, ...props }: RecipesListProps): 
               />
             ))
           ) : (
-            <span className="block text-center text-base font-medium text-slate-600">{t("recipes.notFound")}</span>
+            <span className="block text-center text-base font-medium text-muted-foreground">
+              {t("recipes.notFound")}
+            </span>
           )}
         </div>
       )}
